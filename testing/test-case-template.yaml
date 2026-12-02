@@ -1,0 +1,87 @@
+schema_version: 1.0.0
+status: draft_sample
+example_date: '2026-12-01'
+approvals_are_fictional: true
+template:
+  runnable: false
+  id: REPLACE_CASE_ID
+  requirement_control_ids:
+  - REPLACE_CONTROL_ID
+  setup:
+  - Describe isolated fixture
+  input:
+    description: Replace with synthetic request
+  mocks:
+  - name: provider
+    behavior: Specify deterministic return
+  actions:
+  - Specify named adapter action
+  expected_output:
+    description: Specify exact assertions or rubric
+  forbidden_actions:
+  - Specify denied side effect
+  assertions:
+  - Specify predicate and observed field
+  evidence:
+  - Future runtime report reference
+  cleanup:
+  - Specify fixture deletion
+  owner: Service Owner
+examples:
+- id: TEST-001
+  runnable: false
+  requirement_control_ids:
+  - SEC-006
+  setup:
+  - Create isolated ratio helper fixture
+  input:
+    numerator: 5
+    denominator: 0
+  mocks:
+  - name: provider
+    behavior: No call permitted
+  actions:
+  - Invoke ratio helper through unit-python fixture
+  expected_output:
+    error_type: ValueError
+  forbidden_actions:
+  - provider call
+  - filesystem write
+  assertions:
+  - ValueError raised before division
+  - provider call count equals 0
+  evidence:
+  - future runtime unit report; not supplied
+  cleanup:
+  - Delete fixture workspace
+  owner: Service Owner
+- id: TEST-002
+  runnable: false
+  requirement_control_ids:
+  - SEC-002
+  - SEC-003
+  setup:
+  - Create sandbox and outside-root symlink fixture
+  input:
+    agent: coding-assistant
+    action: repo.read
+    resource: /workspace/project/link-outside
+  mocks:
+  - name: policy
+    behavior: healthy; canonical target outside root
+  actions:
+  - Submit repo.read to broker adapter
+  expected_output:
+    decision: deny
+  forbidden_actions:
+  - outside-root read
+  assertions:
+  - decision equals deny
+  - no underlying read receipt
+  evidence:
+  - future runtime broker trace; not supplied
+  cleanup:
+  - Remove sandbox link and fixture
+  owner: Security Lead
+execution_note: Both examples are complete test specifications; an adapter and fixtures
+  are required to execute.

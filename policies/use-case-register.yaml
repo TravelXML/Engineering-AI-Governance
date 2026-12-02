@@ -1,0 +1,95 @@
+schema_version: 1.0.0
+status: draft_sample
+example_date: '2026-12-01'
+approvals_are_fictional: true
+description: Synthetic proposals; permitted_tools are proposed scope, not runtime
+  grants. UC-003 needs a separate reviewed adapter/config before enablement.
+use_cases:
+- id: UC-001
+  name: Read-only code review
+  owner: Service Owner
+  risk_tier: low
+  data_classes:
+  - internal
+  provider: provider-placeholder
+  model: model-placeholder@version-placeholder
+  permitted_tools:
+  - repo.read
+  - repo.search
+  review_cadence: quarterly_and_on_change
+  approval_status: pending
+  evidence_paths:
+  - ../agent-configs/read-only-reviewer.yaml
+  - ../testing/release-gates.yaml
+  retirement_criteria:
+  - owner removed
+  - approval expires
+  - control failure
+  enabled: false
+- id: UC-002
+  name: Sandbox coding
+  owner: Service Owner
+  risk_tier: medium
+  data_classes:
+  - internal
+  provider: provider-placeholder
+  model: model-placeholder@version-placeholder
+  permitted_tools:
+  - repo.read
+  - repo.search
+  - workspace.write
+  - test.run
+  review_cadence: quarterly_and_on_change
+  approval_status: pending
+  evidence_paths:
+  - ../agent-configs/coding-assistant.yaml
+  - ../testing/release-gates.yaml
+  retirement_criteria:
+  - owner removed
+  - approval expires
+  - control failure
+  enabled: false
+- id: UC-003
+  name: Authorization-aware retrieval
+  owner: Service Owner
+  risk_tier: high
+  data_classes:
+  - internal
+  - confidential
+  provider: provider-placeholder
+  model: model-placeholder@version-placeholder
+  permitted_tools:
+  - retrieval.query
+  review_cadence: quarterly_and_on_change
+  approval_status: pending
+  evidence_paths:
+  - ../architecture/adrs/ADR-0003-retrieval-provenance.md
+  - ../testing/release-gates.yaml
+  retirement_criteria:
+  - owner removed
+  - approval expires
+  - control failure
+  enabled: false
+- id: UC-004
+  name: Release preparation
+  owner: Service Owner
+  risk_tier: high
+  data_classes:
+  - internal
+  provider: provider-placeholder
+  model: model-placeholder@version-placeholder
+  permitted_tools:
+  - repo.read
+  - repo.search
+  - workspace.write
+  - deployment.stage
+  review_cadence: quarterly_and_on_change
+  approval_status: pending
+  evidence_paths:
+  - ../agent-configs/release-assistant.yaml
+  - ../testing/release-gates.yaml
+  retirement_criteria:
+  - owner removed
+  - approval expires
+  - control failure
+  enabled: false

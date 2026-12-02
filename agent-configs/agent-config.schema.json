@@ -1,0 +1,476 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/schemas/agent-config-1.0.0.json",
+  "title": "Draft sample agent config; adapter required",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "version": {
+      "const": "0.1.0"
+    },
+    "status": {
+      "const": "draft_sample"
+    },
+    "enabled": {
+      "const": false
+    },
+    "agent_id": {
+      "type": "string",
+      "enum": [
+        "read-only-reviewer",
+        "coding-assistant",
+        "release-assistant"
+      ]
+    },
+    "owner": {
+      "type": "string",
+      "enum": [
+        "Engineering Lead",
+        "Security Lead",
+        "Platform Owner",
+        "Privacy Reviewer",
+        "Service Owner",
+        "Human Approver"
+      ]
+    },
+    "purpose": {
+      "type": "string",
+      "minLength": 1
+    },
+    "risk_tier": {
+      "type": "string",
+      "enum": [
+        "low",
+        "medium",
+        "high",
+        "critical"
+      ]
+    },
+    "environment": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "development",
+          "staging"
+        ]
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "workload_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "credential_ttl_seconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 900
+        },
+        "credentials_in_model": {
+          "const": false
+        }
+      },
+      "required": [
+        "workload_id",
+        "credential_ttl_seconds",
+        "credentials_in_model"
+      ]
+    },
+    "permitted_tools": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "repo.read",
+          "repo.search",
+          "workspace.write",
+          "test.run",
+          "dependency.change",
+          "deployment.stage",
+          "deployment.production",
+          "shell.execute",
+          "network.request"
+        ]
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "permissions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/rule"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "filesystem": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "read_roots": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "write_roots": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "denied_paths": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "reject_traversal": {
+          "const": true
+        },
+        "reject_symlink_escape": {
+          "const": true
+        },
+        "dependency_paths_require_separate_action": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "read_roots",
+        "write_roots",
+        "denied_paths",
+        "reject_traversal",
+        "reject_symlink_escape",
+        "dependency_paths_require_separate_action"
+      ]
+    },
+    "egress": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "agent_network": {
+          "const": "deny"
+        },
+        "gateway_route": {
+          "const": "provider-placeholder/model-placeholder@version-placeholder"
+        },
+        "route_enabled": {
+          "const": false
+        }
+      },
+      "required": [
+        "agent_network",
+        "gateway_route",
+        "route_enabled"
+      ]
+    },
+    "data_classes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "public",
+          "internal"
+        ]
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "approvals": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "binding_fields": {
+          "const": [
+            "approver_identity",
+            "requester_identity",
+            "action",
+            "artifact_digest",
+            "resource",
+            "environment",
+            "issued_at",
+            "expires_at",
+            "nonce"
+          ]
+        },
+        "max_age_seconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 900
+        },
+        "single_use": {
+          "const": true
+        },
+        "independent_approver": {
+          "const": true
+        },
+        "deny_overrides_approval": {
+          "const": true
+        }
+      },
+      "required": [
+        "binding_fields",
+        "max_age_seconds",
+        "single_use",
+        "independent_approver",
+        "deny_overrides_approval"
+      ]
+    },
+    "budgets": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "per_run": {
+          "$ref": "#/$defs/limits"
+        },
+        "per_day": {
+          "$ref": "#/$defs/limits"
+        },
+        "warning_fraction": {
+          "const": 0.8
+        },
+        "max_retries": {
+          "const": 2
+        },
+        "tool_timeout_seconds": {
+          "const": 60
+        },
+        "reservation": {
+          "const": "atomic_worst_case_before_dispatch"
+        },
+        "missing_price": {
+          "const": "stop"
+        }
+      },
+      "required": [
+        "per_run",
+        "per_day",
+        "warning_fraction",
+        "max_retries",
+        "tool_timeout_seconds",
+        "reservation",
+        "missing_price"
+      ]
+    },
+    "logging": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "const": "redacted_metadata_only"
+        },
+        "raw_payloads": {
+          "const": false
+        },
+        "retention_days": {
+          "const": 30
+        },
+        "evidence_retention_days": {
+          "const": 90
+        },
+        "audit_unavailable": {
+          "const": "deny"
+        }
+      },
+      "required": [
+        "mode",
+        "raw_payloads",
+        "retention_days",
+        "evidence_retention_days",
+        "audit_unavailable"
+      ]
+    },
+    "emergency_stop": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "const": true
+        },
+        "roles": {
+          "const": [
+            "Security Lead",
+            "Platform Owner"
+          ]
+        },
+        "restart_requires": {
+          "const": [
+            "Security Lead",
+            "Platform Owner"
+          ]
+        },
+        "cancel_queued": {
+          "const": true
+        }
+      },
+      "required": [
+        "enabled",
+        "roles",
+        "restart_requires",
+        "cancel_queued"
+      ]
+    },
+    "failure_behavior": {
+      "const": "deny_on_missing_policy_audit_budget_or_identity"
+    },
+    "test_commands": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "unit-python",
+          "unit-typescript"
+        ]
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "schema_version",
+    "version",
+    "status",
+    "enabled",
+    "agent_id",
+    "owner",
+    "purpose",
+    "risk_tier",
+    "environment",
+    "identity",
+    "permitted_tools",
+    "permissions",
+    "filesystem",
+    "egress",
+    "data_classes",
+    "approvals",
+    "budgets",
+    "logging",
+    "emergency_stop",
+    "failure_behavior",
+    "test_commands"
+  ],
+  "$defs": {
+    "rule": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": [
+            "repo.read",
+            "repo.search",
+            "workspace.write",
+            "test.run",
+            "dependency.change",
+            "deployment.stage",
+            "deployment.production",
+            "shell.execute",
+            "network.request"
+          ]
+        },
+        "resource": {
+          "type": "string",
+          "minLength": 1
+        },
+        "environment": {
+          "type": "string",
+          "enum": [
+            "development",
+            "staging",
+            "production",
+            "*"
+          ]
+        },
+        "decision": {
+          "type": "string",
+          "enum": [
+            "allow",
+            "deny",
+            "approval-required"
+          ]
+        },
+        "approval_requirement": {
+          "type": "string",
+          "enum": [
+            "none",
+            "bound_single_use"
+          ]
+        },
+        "control_id": {
+          "type": "string",
+          "enum": [
+            "SEC-001",
+            "SEC-002",
+            "SEC-003",
+            "SEC-004",
+            "SEC-005",
+            "SEC-006",
+            "SEC-007",
+            "SEC-008",
+            "SEC-009",
+            "SEC-010"
+          ]
+        }
+      },
+      "required": [
+        "action",
+        "resource",
+        "environment",
+        "decision",
+        "approval_requirement",
+        "control_id"
+      ]
+    },
+    "limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "tokens": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "wall_time_seconds": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "cost_usd": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "tool_calls": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "tokens",
+        "wall_time_seconds",
+        "cost_usd",
+        "tool_calls"
+      ]
+    }
+  }
+}

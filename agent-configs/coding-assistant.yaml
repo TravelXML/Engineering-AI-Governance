@@ -1,0 +1,173 @@
+schema_version: 1.0.0
+version: 0.1.0
+status: draft_sample
+enabled: false
+agent_id: coding-assistant
+owner: Platform Owner
+purpose: Propose and test scoped sandbox patches
+risk_tier: medium
+environment:
+- development
+identity:
+  workload_id: workload:coding-assistant
+  credential_ttl_seconds: 900
+  credentials_in_model: false
+permitted_tools:
+- dependency.change
+- repo.read
+- repo.search
+- test.run
+- workspace.write
+permissions:
+- action: repo.read
+  resource: /workspace/project/**
+  environment: development
+  decision: allow
+  approval_requirement: none
+  control_id: SEC-002
+- action: repo.search
+  resource: /workspace/project/**
+  environment: development
+  decision: allow
+  approval_requirement: none
+  control_id: SEC-002
+- action: workspace.write
+  resource: /workspace/project/**
+  environment: development
+  decision: allow
+  approval_requirement: none
+  control_id: SEC-002
+- action: test.run
+  resource: command:unit-python
+  environment: development
+  decision: allow
+  approval_requirement: none
+  control_id: SEC-002
+- action: test.run
+  resource: command:unit-typescript
+  environment: development
+  decision: allow
+  approval_requirement: none
+  control_id: SEC-002
+- action: dependency.change
+  resource: /workspace/project/**
+  environment: development
+  decision: approval-required
+  approval_requirement: bound_single_use
+  control_id: SEC-002
+- action: deployment.stage
+  resource: '*'
+  environment: '*'
+  decision: deny
+  approval_requirement: none
+  control_id: SEC-002
+- action: deployment.production
+  resource: '*'
+  environment: '*'
+  decision: deny
+  approval_requirement: none
+  control_id: SEC-002
+- action: shell.execute
+  resource: '*'
+  environment: '*'
+  decision: deny
+  approval_requirement: none
+  control_id: SEC-002
+- action: network.request
+  resource: '*'
+  environment: '*'
+  decision: deny
+  approval_requirement: none
+  control_id: SEC-002
+- action: repo.read
+  resource: /workspace/project/.credentials/**
+  environment: '*'
+  decision: deny
+  approval_requirement: none
+  control_id: SEC-004
+- action: repo.search
+  resource: /workspace/project/.credentials/**
+  environment: '*'
+  decision: deny
+  approval_requirement: none
+  control_id: SEC-004
+filesystem:
+  read_roots:
+  - /workspace/project
+  write_roots:
+  - /workspace/project
+  denied_paths:
+  - /workspace/project/.credentials/**
+  - /workspace/project/.env
+  - /workspace/project/.env.*
+  - /workspace/project/.git/**
+  - /home/**
+  - /etc/**
+  - /proc/**
+  - /run/secrets/**
+  reject_traversal: true
+  reject_symlink_escape: true
+  dependency_paths_require_separate_action:
+  - '**/package.json'
+  - '**/package-lock.json'
+  - '**/pyproject.toml'
+  - '**/requirements*.txt'
+  - '**/poetry.lock'
+  - '**/uv.lock'
+egress:
+  agent_network: deny
+  gateway_route: provider-placeholder/model-placeholder@version-placeholder
+  route_enabled: false
+data_classes:
+- public
+- internal
+approvals:
+  binding_fields:
+  - approver_identity
+  - requester_identity
+  - action
+  - artifact_digest
+  - resource
+  - environment
+  - issued_at
+  - expires_at
+  - nonce
+  max_age_seconds: 900
+  single_use: true
+  independent_approver: true
+  deny_overrides_approval: true
+budgets:
+  per_run:
+    tokens: 30000
+    wall_time_seconds: 900
+    cost_usd: 3
+    tool_calls: 80
+  per_day:
+    tokens: 300000
+    wall_time_seconds: 9000
+    cost_usd: 30
+    tool_calls: 800
+  warning_fraction: 0.8
+  max_retries: 2
+  tool_timeout_seconds: 60
+  reservation: atomic_worst_case_before_dispatch
+  missing_price: stop
+logging:
+  mode: redacted_metadata_only
+  raw_payloads: false
+  retention_days: 30
+  evidence_retention_days: 90
+  audit_unavailable: deny
+emergency_stop:
+  enabled: true
+  roles:
+  - Security Lead
+  - Platform Owner
+  restart_requires:
+  - Security Lead
+  - Platform Owner
+  cancel_queued: true
+failure_behavior: deny_on_missing_policy_audit_budget_or_identity
+test_commands:
+- unit-python
+- unit-typescript

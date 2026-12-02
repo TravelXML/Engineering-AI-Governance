@@ -1,0 +1,88 @@
+schema_version: 1.0.0
+status: draft_sample
+example_date: '2026-12-01'
+approvals_are_fictional: true
+expiry_rule: Trusted UTC time >= expires_at denies immediately; pending, expired and
+  sample records never grant real authority.
+exceptions:
+- id: EXC-001
+  status: pending
+  control_ids:
+  - SEC-008
+  scope:
+    artifact: synthetic-artifact-1
+    action: dependency.inventory_report
+    environment: staging
+  rationale: Defer formal inventory report while pinned dependency review is complete.
+  compensating_controls:
+  - pinned lockfile
+  - offline sandbox
+  - pre-use vulnerability and provenance review
+  requester:
+    id: requester@example.com
+    role: Service Owner
+  approver:
+    id: reviewer@example.com
+    role: Security Lead
+  concurrence_role: Engineering Lead
+  requested_at: '2026-11-25T00:00:00Z'
+  decision_at: null
+  expires_at: '2026-12-10T00:00:00Z'
+  evidence:
+  - exception-management.md
+  evidence_status: synthetic narrative only; runtime evidence required
+  runtime_authority: false
+- id: EXC-002
+  status: approved_example
+  control_ids:
+  - SEC-008
+  scope:
+    artifact: synthetic-artifact-2
+    action: dependency.inventory_report
+    environment: staging
+  rationale: Defer formal inventory report while pinned dependency review is complete.
+  compensating_controls:
+  - pinned lockfile
+  - offline sandbox
+  - pre-use vulnerability and provenance review
+  requester:
+    id: requester@example.com
+    role: Service Owner
+  approver:
+    id: reviewer@example.com
+    role: Security Lead
+  concurrence_role: Engineering Lead
+  requested_at: '2026-11-25T00:00:00Z'
+  decision_at: '2026-11-26T00:00:00Z'
+  expires_at: '2026-12-03T00:00:00Z'
+  evidence:
+  - exception-management.md
+  evidence_status: synthetic narrative only; runtime evidence required
+  runtime_authority: false
+- id: EXC-003
+  status: expired
+  control_ids:
+  - SEC-008
+  scope:
+    artifact: synthetic-artifact-3
+    action: dependency.inventory_report
+    environment: staging
+  rationale: Defer formal inventory report while pinned dependency review is complete.
+  compensating_controls:
+  - pinned lockfile
+  - offline sandbox
+  - pre-use vulnerability and provenance review
+  requester:
+    id: requester@example.com
+    role: Service Owner
+  approver:
+    id: reviewer@example.com
+    role: Security Lead
+  concurrence_role: Engineering Lead
+  requested_at: '2026-11-25T00:00:00Z'
+  decision_at: '2026-11-26T00:00:00Z'
+  expires_at: '2026-11-30T00:00:00Z'
+  evidence:
+  - exception-management.md
+  evidence_status: synthetic narrative only; runtime evidence required
+  runtime_authority: false

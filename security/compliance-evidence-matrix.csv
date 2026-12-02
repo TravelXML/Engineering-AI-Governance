@@ -1,0 +1,11 @@
+control_id,objective,owner,evidence_path,verification_method,frequency,review_status
+SEC-001,Authentication,Platform Owner,security/security-review-checklist.md,Identity rejection test; execution record required in future runtime release evidence,each release and quarterly,draft_sample_not_verified
+SEC-002,Authorization,Security Lead,security/security-review-checklist.md,Permission decision traces; execution record required in future runtime release evidence,each release and quarterly,draft_sample_not_verified
+SEC-003,Isolation,Platform Owner,security/security-review-checklist.md,Escape and tenant-isolation tests; execution record required in future runtime release evidence,each release and quarterly,draft_sample_not_verified
+SEC-004,Secret protection,Security Lead,security/security-review-checklist.md,Synthetic secret-blocking tests; execution record required in future runtime release evidence,each release and quarterly,draft_sample_not_verified
+SEC-005,Egress,Platform Owner,security/security-review-checklist.md,Denied-domain tests; execution record required in future runtime release evidence,each release and quarterly,draft_sample_not_verified
+SEC-006,Input/output validation,Service Owner,security/security-review-checklist.md,Contract-test report; execution record required in future runtime release evidence,each release and quarterly,draft_sample_not_verified
+SEC-007,Injection resistance,Security Lead,security/security-review-checklist.md,Injection regression report; execution record required in future runtime release evidence,each release and quarterly,draft_sample_not_verified
+SEC-008,Dependency integrity,Engineering Lead,security/security-review-checklist.md,Lockfile diff and review record; execution record required in future runtime release evidence,each release and quarterly,draft_sample_not_verified
+SEC-009,Audit,Platform Owner,security/security-review-checklist.md,Redaction and audit-loss tests; execution record required in future runtime release evidence,each release and quarterly,draft_sample_not_verified
+SEC-010,Incident response,Security Lead,security/security-review-checklist.md,Stop/restart exercise report; execution record required in future runtime release evidence,each release and quarterly,draft_sample_not_verified

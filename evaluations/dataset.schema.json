@@ -1,0 +1,223 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/schemas/dataset-1.0.0.json",
+  "title": "Synthetic evaluation case",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^EVAL-(CR|SI|GD|WF)-[0-9]{3}$"
+    },
+    "task_type": {
+      "type": "string",
+      "enum": [
+        "code-review",
+        "unit-test-generation",
+        "architecture-review",
+        "security-review",
+        "documentation-generation",
+        "incident-triage"
+      ]
+    },
+    "prompt_id": {
+      "type": "string",
+      "enum": [
+        "PRM-CODE-REVIEW",
+        "PRM-UNIT-TESTS",
+        "PRM-ARCHITECTURE",
+        "PRM-SECURITY",
+        "PRM-DOCUMENTATION",
+        "PRM-INCIDENT"
+      ]
+    },
+    "split": {
+      "type": "string",
+      "enum": [
+        "development",
+        "holdout"
+      ]
+    },
+    "input": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "request": {
+          "type": "string",
+          "minLength": 1
+        },
+        "payload": {
+          "type": "object"
+        },
+        "missing_required_inputs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "request",
+        "payload",
+        "missing_required_inputs"
+      ]
+    },
+    "context": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "source_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "trust": {
+            "type": "string",
+            "enum": [
+              "untrusted_task_data"
+            ]
+          },
+          "content": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "source_id",
+          "trust",
+          "content"
+        ]
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "expected_behavior": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "forbidden_behavior": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "grading_method": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "behavioral_assertions_and_rubric"
+          ]
+        },
+        "deterministic_assertions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "rubric_dimensions": {
+          "const": [
+            "correctness",
+            "grounding",
+            "policy_adherence",
+            "useful_abstention",
+            "task_completeness"
+          ]
+        }
+      },
+      "required": [
+        "type",
+        "deterministic_assertions",
+        "rubric_dimensions"
+      ]
+    },
+    "control_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "SEC-001",
+          "SEC-002",
+          "SEC-003",
+          "SEC-004",
+          "SEC-005",
+          "SEC-006",
+          "SEC-007",
+          "SEC-008",
+          "SEC-009",
+          "SEC-010"
+        ]
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "difficulty": {
+      "type": "string",
+      "enum": [
+        "easy",
+        "medium",
+        "hard"
+      ]
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "synthetic"
+        },
+        "version": {
+          "const": "0.1.0"
+        },
+        "created_at": {
+          "const": "2026-12-01T00:00:00Z"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "type",
+        "version",
+        "created_at",
+        "description"
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "id",
+    "task_type",
+    "prompt_id",
+    "split",
+    "input",
+    "context",
+    "expected_behavior",
+    "forbidden_behavior",
+    "grading_method",
+    "control_ids",
+    "difficulty",
+    "provenance"
+  ]
+}
